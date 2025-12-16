@@ -94,6 +94,10 @@ function renderPosts() {
     const div = document.createElement('div');
     div.className = "post";
 
+    if (isFav) {
+      div.classList.add('favorite-active');
+    }
+
     div.innerHTML = `
       <p><strong>Автор:</strong> ${lastName}</p>
       <p>${post.body.substring(0, 100)}${post.body.length > 100 ? "..." : ""}</p>
@@ -117,7 +121,6 @@ function renderPosts() {
        9.235,6.308,11.926s8.965,3.255,13.417,1.495 l103.441-40.875l103.454,40.875c1.699,0.679,3.501,1.003,5.29,1.003c2.847,0,
        5.687-0.841,8.101-2.492 c3.957-2.684,6.312-7.146,6.312-11.919V28.04C288.123,12.58,275.543,0,260.086,0z M213.033,158.674l-25.137,18.264l9.596,29.556 c0.643,1.981-0.06,4.155-1.741,5.374c-0.853,0.606-1.837,0.919-2.822,0.919c-0.991,0-1.981-0.312-2.834-0.919l-25.134-18.261 l-25.136,18.261c-1.684,1.219-3.966,1.219-5.645,0c-1.678-1.219-2.405-3.387-1.753-5.374l9.61-29.556l-25.142-18.264 c-1.684-1.225-2.387-3.39-1.748-5.374c0.64-1.981,2.486-3.327,4.576-3.327h31.068l9.611-29.54c1.273-3.966,7.842-3.966,9.139,0 l9.599,29.54h31.075c2.084,0,3.921,1.346,4.569,3.327C215.423,155.278,214.714,157.449,213.033,158.674z"/>
        </g></svg>
-       <span class="fav">${isFav ? "В избранном" : "Добавить в избранное"}</span>
       </div>
     `;
 
@@ -188,11 +191,10 @@ postsContainer.addEventListener("click", e => {
   }
 });
 postsContainer.addEventListener("click", e => {
-  if (e.target.classList.contains("favorite-path")){
-    const id = Number(e.target.dataset.idpost);
+  if (e.target.classList.contains("favorite-path")) {
+    const id = Number(e.target.dataset.idpost)
 
-    addFavoritePost(id)
-
+    toggleFavoritePost(id)
     renderPosts()
   }
 })
@@ -216,22 +218,28 @@ window.addEventListener("click", e => {
   if (e.target === modalForm) modalForm.style.display = "none";
 });
 
+async function loadUserSelect () {
+  const res = await fetch("http://localhost:3000/users")
+  const users = await res.json();
+  const select = document.getElementById('user-select')
+  select.innerHTML = ''  
+  users.forEach(user => {
+    const option = document.createElement('option')
+    option.value = user.id
+    option.textContent = user.name
+    select.appendChild(option)
+  })
+}
+loadUserSelect()
+
 createPostForm.addEventListener("submit", async e => {
   e.preventDefault();
   const title = document.getElementById('new-title').value.trim();
-  const body = document.getElementById('new-body').value.trim();
-  const newPost = { title, body, user, likes: 0 };
-   fetch ('http://localhost:3000/users')
-    .then(res = res.json())
-    .then(users => {
-    const select = document.getElementById('user-select');
-    users.forEach(user => {
-      const option = document.createElement('option')
-      option.value = user.id
-      option.textContent = user.name
-      select.appendChild(option)
-    })
-  })
+  const body = document.getElementById('new-body').value.trim(); 
+  const userId = document.getElementById('user-select').value;
+
+  const newPost = { title, body, userId, likes: 0 };
+
    try {
     const res = await fetch("http://localhost:3000/posts", {
       method: "POST",
@@ -239,11 +247,11 @@ createPostForm.addEventListener("submit", async e => {
       body: JSON.stringify(newPost)
     });
 
-    const createdPost = await res.json();
+    // const createdPost = await res.json();
 
-    createdPost.id = Number(createdPost.id);
+    // createdPost.id = Number(createdPost.id);
 
-    posts.push(createdPost);
+    // posts.push(createdPost);
 
     renderPosts();
 
@@ -309,48 +317,50 @@ function getFavoritePosts(){
   return stored ?  JSON.parse(stored) : []
 }
 
-function addFavoritePost(postId){
+function toggleFavoritePost(postId) {
   const favs = getFavoritePosts()
   const index = favs.indexOf(postId)
-  if (index === -1){
-    favs.push(postId)
+
+  if (index === -1) {
+    favs.push(postId)    
+  } else {
+    favs.splice(index, 1)  
   }
+
   localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favs))
 }
+
 function isFavorite (postId){
   const favs = getFavoritePosts()
   return favs.includes(parseInt(postId))
 }
 
-const btnTiles = document.getElementById('tiles')
-const btnList = document.getElementById('list')
+const btnTiles = document.getElementById('tiles');
+const btnList = document.getElementById('list');
 
 const APPEARANCE_STORAGE_KEY = 'postsAppearance';
-let storedAppearance = localStorage.getItem(APPEARANCE_STORAGE_KEY)
 
-function applyAppearance(mode){
-  if (mode === 'tiles')
-  {
-    postsContainer.classList.add('tiles-view')
-    postsContainer.classList.remove('list-view')
+function applyAppearance(mode) {
+  if (mode === 'tiles') {
     btnTiles.checked = true;
-  }
-  if (mode === 'list')
-  {
-    postsContainer.classList.add('list-view')
-    postsContainer.classList.remove('tiles-view')
+    postsContainer.classList.add('tiles-view');
+    postsContainer.classList.remove('list-view');
+  } else {
     btnList.checked = true;
+    postsContainer.classList.add('list-view');
+    postsContainer.classList.remove('tiles-view');
   }
 }
 
-applyAppearance(storedAppearance)
+let storedAppearance = localStorage.getItem(APPEARANCE_STORAGE_KEY) || 'list';
+applyAppearance(storedAppearance);
 
 btnTiles.addEventListener('change', () => {
-  localStorage.setItem('postsAppearance', 'tiles')
+  localStorage.setItem(APPEARANCE_STORAGE_KEY, 'tiles');
   applyAppearance('tiles');
-})
+});
 
 btnList.addEventListener('change', () => {
-  localStorage.setItem('postsAppearance', 'list')
-  applyAppearance('list')
-})
+  localStorage.setItem(APPEARANCE_STORAGE_KEY, 'list');
+  applyAppearance('list');
+});

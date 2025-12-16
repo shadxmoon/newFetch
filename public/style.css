@@ -20,6 +20,7 @@ header {
   display: flex;
   margin-top: 10px;
 }
+
 .create-btn{
   background-color:rgb(170, 159, 240);
   color: rgb(29, 25, 53);
@@ -80,8 +81,29 @@ h2{
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 2px 5px rgba(58, 57, 57, 0.1);
+  position: relative;
+}
+.appearance-switch {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.appearance-switch label {
+  cursor: pointer;
+  font-weight: 600;
+  color: rgb(29, 25, 53);
 }
 
+.appearance-switch input[type="radio"] {
+  margin-right: 4px;
+  cursor: pointer;
+}
 .content h2 {
   margin-bottom: 20px;
   font-size: 1.5em;
@@ -92,7 +114,7 @@ h2{
   padding: 15px;
   border: 1px solid #ddd;
   border-radius: 6px;
-  background-color: #f2e9faa1;
+  background-color: #ead5fdf1;
     position: relative;
   box-shadow: 5px 0 10px #a282c07a;
  color: rgb(29, 25, 53);
@@ -233,12 +255,24 @@ input, textarea, select{
   right: 60px;
   cursor: pointer;
 }
+.post.favorite-active {
+  background-color:#ded7ffc2;
+  border: 2px solid rgba(119, 64, 177, 0.644);
+  box-shadow: 0 4px 8px rgba(152, 106, 226, 0.521);
+}
+
 .btn-like{
   cursor: pointer;
 }
 
-.tiles-view{
+.tiles-view {
   display: grid;
-  grid-template-columns: repeat(autofill, minmax(250px 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); 
+  gap: 18px; 
+}
+
+.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
 }

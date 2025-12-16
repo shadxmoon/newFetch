@@ -612,6 +612,41 @@
       "body": "вап",
       "userId": 3,
       "likes": 0
+    },
+    {
+      "id": "c291",
+      "title": "мой заголовок",
+      "body": "text",
+      "userId": "3",
+      "likes": 0
+    },
+    {
+      "id": "5428",
+      "title": "мой заголовок",
+      "body": "аааа",
+      "userId": "6",
+      "likes": 0
+    },
+    {
+      "id": "1f20",
+      "title": "мой заголовок",
+      "body": "аааа",
+      "userId": "3",
+      "likes": 0
+    },
+    {
+      "id": "bc04",
+      "title": "пост номер 3",
+      "body": "пав",
+      "userId": "1",
+      "likes": 0
+    },
+    {
+      "id": "4e4e",
+      "title": "мой заголовок2",
+      "body": "текст",
+      "userId": "2",
+      "likes": 0
     }
   ],
   "comments": [

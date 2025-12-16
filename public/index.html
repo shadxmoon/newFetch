@@ -28,7 +28,7 @@
   
       <main class="content">
         <h2>Посты</h2>
-        <div>
+        <div class="appearance-switch">
           <input type="radio" id="tiles" name="appearance">
           <label for="tiles">Плитка</label>
           <input type="radio" id="list" name="appearance">
@@ -56,14 +56,14 @@
 
       <form id="create-post-form">
         <label>Заголовок</label>
-        <input type="text" id="new-title" required>
+        <input type="text" id="new-title" className='create-post-field'required>
 
         <label>Текст</label>
-        <textarea id="new-body" required></textarea>
+        <textarea id="new-body" className='create-post-field' required></textarea>
 
         <label>Имя автора</label>
-        <select id="user-select" required>
-          <option></option>
+        <select id="user-select" className='create-post-field' required>
+         
         </select>
 
         <button type="submit" class="create-btn">Добавить</button>
